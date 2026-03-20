@@ -80,16 +80,30 @@ document.addEventListener("DOMContentLoaded", () => {
         this.style.transform = `translate(0px, 0px)`; // Reset
     });
 
-    // --- 5. Running "No" Button ---
+// --- 5. Running "No" Button ---
     const btnNo = document.getElementById('btn-no');
+    
     const dodgeButton = () => {
-        const x = Math.random() * (window.innerWidth - 200) - window.innerWidth/4;
-        const y = Math.random() * (window.innerHeight - 200) - window.innerHeight/4;
-        btnNo.style.transform = `translate(${x}px, ${y}px)`;
+        // Make the button stick to the visible screen
+        btnNo.style.position = 'fixed';
+        
+        // Calculate a safe random spot inside the screen bounds
+        const safeWidth = window.innerWidth - btnNo.offsetWidth;
+        const safeHeight = window.innerHeight - btnNo.offsetHeight;
+        
+        const x = Math.random() * safeWidth;
+        const y = Math.random() * safeHeight;
+        
+        // Teleport the button
+        btnNo.style.left = `${x}px`;
+        btnNo.style.top = `${y}px`;
+        
+        // Remove any old transform effects so it doesn't get pushed off-screen
+        btnNo.style.transform = 'none'; 
     };
+    
     btnNo.addEventListener('mouseenter', dodgeButton);
     btnNo.addEventListener('touchstart', dodgeButton);
-
     // --- 6. The "Yes" Button Success Flow ---
     const btnYes = document.getElementById('btn-yes');
     const successMessage = document.getElementById('success-message');
